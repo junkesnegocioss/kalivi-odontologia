@@ -26,7 +26,7 @@
   --raio:18px; --ease:cubic-bezier(.22,.8,.24,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
 body{font-family:var(--sans);color:var(--texto);background:var(--creme);line-height:1.7;font-weight:400;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -58,7 +58,8 @@ section{padding:clamp(80px,11vw,140px) 0;position:relative}
 .marca b{font-family:var(--serif);font-size:1.75rem;letter-spacing:.28em;font-weight:500}
 .marca small{font-size:.55rem;letter-spacing:.38em;text-transform:uppercase;opacity:.8;margin-top:.35rem}
 .menu{display:flex;gap:2.2rem;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(248,242,234,.85)}
-.menu a{position:relative;padding:.3rem 0}
+.menu a{position:relative;padding:.3rem 0;white-space:nowrap}
+@media (max-width:1180px) and (min-width:961px){.menu{gap:1.4rem;font-size:.72rem}}
 .menu a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--ouro);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
 .menu a:hover::after{transform:scaleX(1);transform-origin:left}
 .nav .btn{padding:.75rem 1.4rem;font-size:.7rem}
@@ -158,6 +159,25 @@ section{padding:clamp(80px,11vw,140px) 0;position:relative}
 .trat-img.labial{aspect-ratio:4/3}
 .trat-img.contain{background:#fff}
 .trat-img.contain img{object-fit:contain}
+
+/* Vídeos */
+.videos{background:var(--creme-2)}
+.videos-grade{display:grid;grid-template-columns:repeat(2,minmax(0,320px));justify-content:center;gap:clamp(1.6rem,5vw,4.5rem);margin-top:3.5rem}
+.video-card{display:flex;flex-direction:column;gap:1.3rem}
+.tela{position:relative;aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:var(--vinho-prof);border:6px solid var(--vinho-prof);box-shadow:0 40px 80px -35px rgba(51,10,18,.75),0 0 0 1px rgba(201,161,90,.35);cursor:pointer}
+.tela video{width:100%;height:100%;object-fit:cover;display:block;border-radius:24px}
+.tela .som{position:absolute;right:.9rem;bottom:.9rem;width:42px;height:42px;border-radius:50%;background:rgba(36,7,16,.72);backdrop-filter:blur(8px);color:var(--ouro-claro);display:grid;place-items:center;transition:background .3s}
+.tela .som:hover{background:var(--vinho)}
+.tela .som svg{width:20px;height:20px}
+.tela .som .on{display:none}
+.tela.audivel .som .on{display:block}.tela.audivel .som .off{display:none}
+.tela .play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(36,7,16,.25);transition:opacity .4s}
+.tela .play span{width:68px;height:68px;border-radius:50%;background:var(--ouro);color:var(--vinho-prof);display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(201,161,90,.8)}
+.tela .play svg{width:26px;height:26px;margin-left:4px}
+.tela.tocando .play{opacity:0;pointer-events:none}
+.video-card h3{font-size:1.5rem}
+.video-card p{font-size:.9rem;color:var(--texto-suave)}
+.video-card .btn{align-self:flex-start;margin-top:.3rem}
 
 /* Consultório escuro */
 .escuro{background:var(--vinho-prof);color:var(--creme)}
@@ -271,6 +291,7 @@ footer .base{width:100%;border-top:1px solid rgba(201,161,90,.15);padding-top:1.
 }
 @media (max-width:620px){
   .grade,.passos,.pilares{grid-template-columns:1fr}
+  .videos-grade{grid-template-columns:minmax(0,300px)}
   .hero .selos{flex-direction:column;gap:.8rem}
   .chat{right:12px;bottom:96px}
   .wa-fab{right:16px;bottom:16px}
@@ -295,6 +316,7 @@ footer .base{width:100%;border-top:1px solid rgba(201,161,90,.15);padding-top:1.
       <a href="#sobre">A Doutora</a>
       <a href="#especialidades">Especialidades</a>
       <a href="#tratamentos">Tratamentos</a>
+      <a href="#videos">Vídeos</a>
       <a href="#avaliacao">Avaliação</a>
       <a href="#contato">Contato</a>
     </nav>
@@ -470,6 +492,45 @@ footer .base{width:100%;border-top:1px solid rgba(201,161,90,.15);padding-top:1.
   </div>
 </section>
 
+<!-- VÍDEOS -->
+<section class="videos" id="videos">
+  <div class="wrap">
+    <div class="cab">
+      <div>
+        <span class="eyebrow rv">Na prática</span>
+        <h2 class="rv d1">Conheça a Kalivi <em>em vídeo</em></h2>
+      </div>
+      <p class="lead rv d2">Um pouco do dia a dia da clínica e do que a Dra. Kathiussa compartilha com os pacientes.</p>
+    </div>
+    <div class="videos-grade">
+      <article class="video-card rv d1">
+        <div class="tela">
+          <video src="video/clareamento.mp4" poster="video/clareamento.jpg" muted loop playsinline preload="none"></video>
+          <div class="play"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span></div>
+          <button class="som" aria-label="Ligar ou desligar o som"><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg></button>
+        </div>
+        <div>
+          <h3>Kit de clareamento</h3>
+          <p>A Dra. mostra o que vem no kit de clareamento caseiro entregue aos pacientes.</p>
+        </div>
+        <button class="btn btn-vinho" data-agendar="Facetas / Clareamento">Quero clarear</button>
+      </article>
+      <article class="video-card rv d2">
+        <div class="tela">
+          <video src="video/dente-mal-cuidado.mp4" poster="video/dente-mal-cuidado.jpg" muted loop playsinline preload="none"></video>
+          <div class="play"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span></div>
+          <button class="som" aria-label="Ligar ou desligar o som"><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg></button>
+        </div>
+        <div>
+          <h3>Dente mal cuidado afeta a saúde</h3>
+          <p>Uma infecção na boca pode chegar ao sangue e atingir outros órgãos. Por isso a prevenção importa.</p>
+        </div>
+        <button class="btn btn-vinho" data-agendar="Avaliação geral">Agendar uma avaliação</button>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- AVALIAÇÃO -->
 <section class="escuro" id="avaliacao">
   <div class="wrap">
@@ -572,6 +633,23 @@ for (let i = 0; i < 26; i++) { const p = document.createElement('i');
   p.style.left = Math.random()*100 + '%'; p.style.animationDuration = 9 + Math.random()*12 + 's';
   p.style.animationDelay = -Math.random()*20 + 's'; p.style.setProperty('--dx', (Math.random()*80-40) + 'px');
   const s = 1 + Math.random()*3; p.style.width = p.style.height = s + 'px'; P.appendChild(p); }
+
+/* ====== Vídeos: tocam mudos quando aparecem; toque liga o som ====== */
+const telas = [...document.querySelectorAll('.tela')];
+const pausar = t => { const v = t.querySelector('video'); v.pause(); t.classList.remove('tocando'); };
+const tocar = t => { const v = t.querySelector('video'); v.play().then(() => t.classList.add('tocando')).catch(() => {}); };
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ioV = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { if (!reduz) tocar(e.target); } else pausar(e.target);
+}), {threshold:.5});
+telas.forEach(t => {
+  ioV.observe(t);
+  const v = t.querySelector('video');
+  const somLigado = ligar => { v.muted = !ligar; t.classList.toggle('audivel', ligar);
+    if (ligar) telas.forEach(o => { if (o !== t) { o.querySelector('video').muted = true; o.classList.remove('audivel'); } }); };
+  t.querySelector('.som').onclick = ev => { ev.stopPropagation(); somLigado(v.muted); if (v.paused) tocar(t); };
+  t.onclick = () => { if (v.paused) { somLigado(true); v.currentTime = 0; tocar(t); } else if (v.muted) { somLigado(true); v.currentTime = 0; } else pausar(t); };
+});
 
 /* ====== Chat de agendamento ====== */
 const chat = $('#chat'), corpo = $('#corpo'), entrada = $('#entrada'), enviar = $('#enviar');
